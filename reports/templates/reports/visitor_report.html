@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}
+Visitor Report
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <h2 class="fw-bold mb-4">
+        Visitor Analytics
+    </h2>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Status</th>
+                        <th>Total Visits</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in visitors %}
+
+                    <tr>
+
+                        <td>{{ item.status }}</td>
+
+                        <td>{{ item.total }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

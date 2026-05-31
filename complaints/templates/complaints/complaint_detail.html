@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}
+Complaint Details
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white">
+
+            Complaint Information
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table">
+
+                <tr>
+                    <th>ID</th>
+                    <td>{{ complaint.complaint_id }}</td>
+                </tr>
+
+                <tr>
+                    <th>Student</th>
+                    <td>{{ complaint.student.user.get_full_name }}</td>
+                </tr>
+
+                <tr>
+                    <th>Category</th>
+                    <td>{{ complaint.category.name }}</td>
+                </tr>
+
+                <tr>
+                    <th>Title</th>
+                    <td>{{ complaint.title }}</td>
+                </tr>
+
+                <tr>
+                    <th>Description</th>
+                    <td>{{ complaint.description }}</td>
+                </tr>
+
+                <tr>
+                    <th>Priority</th>
+                    <td>{{ complaint.priority }}</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td>{{ complaint.get_status_display }}</td>
+                </tr>
+
+                <tr>
+                    <th>Assigned To</th>
+                    <td>{{ complaint.assigned_to|default:"Not Assigned" }}</td>
+                </tr>
+
+                <tr>
+                    <th>Resolution Notes</th>
+                    <td>{{ complaint.resolution_notes|default:"-" }}</td>
+                </tr>
+
+            </table>
+
+            {% if complaint.image %}
+
+            <img src="{{ complaint.image.url }}"
+                 class="img-fluid rounded">
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

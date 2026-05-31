@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Block Management{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Dashboard</a></li>
+            <li class="breadcrumb-item active">Blocks</li>
+        </ol>
+    </nav>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Block Management</h2>
+            <p class="text-muted mb-0">Manage hostel blocks and infrastructure.</p>
+        </div>
+        <a href="{% url 'block_create' %}" class="btn btn-success">
+            <i class="bi bi-plus-circle me-2"></i>Add Block
+        </a>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Blocks</h6>
+                    <h2 class="fw-bold">{{ blocks.count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-muted">Active Blocks</h6>
+                    <h2 class="fw-bold text-success">{{ blocks|length }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-muted">Hostels</h6>
+                    <h2 class="fw-bold text-primary">{{ hostel_count }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <form method="GET">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <input type="text" name="search" value="{{ request.GET.search }}" class="form-control" placeholder="Search blocks...">
+                    </div>
+                    <div class="col-md-4">
+                        <select name="hostel" class="form-select">
+                            <option value="">All Hostels</option>
+                            {% for hostel in hostels %}
+                            <option value="{{ hostel.id }}">{{ hostel.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-success w-100">Search</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            {% if blocks %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Block</th>
+                            <th>Hostel</th>
+                            <th>Floors</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for block in blocks %}
+                        <tr>
+                            <td><strong>{{ block.name }}</strong></td>
+                            <td>{{ block.hostel.name }}</td>
+                            <td>{{ block.floors.count }}</td>
+                            <td>
+                                {% if block.is_active %}
+                                <span class="badge bg-success">Active</span>
+                                {% else %}
+                                <span class="badge bg-danger">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button class="btn btn-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">Actions</button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="{% url 'block_update' block.pk %}">Edit</a></li>
+                                        <li><a class="dropdown-item text-danger" href="{% url 'block_delete' block.pk %}">Delete</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <h4>No Blocks Found</h4>
+                <p class="text-muted">Create your first block.</p>
+                <a href="{% url 'block_create' %}" class="btn btn-success">Create Block</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+STUDENT_MANAGEMENT_ROLES = [
+
+    "ADMIN",
+
+    "WARDEN",
+
+]
+
+STUDENT_VIEW_ROLES = [
+
+    "ADMIN",
+
+    "WARDEN",
+
+    "STUDENT",
+
+]

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if object %}
+        Edit Block
+    {% else %}
+        Create Block
+    {% endif %}
+{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'block_list' %}">Blocks</a></li>
+            <li class="breadcrumb-item active">
+                {% if object %}
+                    Edit Block
+                {% else %}
+                    Create Block
+                {% endif %}
+            </li>
+        </ol>
+    </nav>
+    <div class="mb-4">
+        <h2 class="fw-bold">
+            {% if object %}
+                Edit Block
+            {% else %}
+                Create Block
+            {% endif %}
+        </h2>
+        <p class="text-muted">Manage hostel block information.</p>
+    </div>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Block Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <label class="form-label">Hostel</label>
+                            {{ form.hostel }}
+                            {% if form.hostel.errors %}
+                            <div class="text-danger small mt-1">{{ form.hostel.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Block Name</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                            <div class="text-danger small mt-1">{{ form.name.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            {{ form.description }}
+                            {% if form.description.errors %}
+                            <div class="text-danger small mt-1">{{ form.description.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Settings</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check form-switch">
+                            {{ form.is_active }}
+                            <label class="form-check-label">Active Block</label>
+                        </div><hr>
+                        <small class="text-muted">Inactive blocks cannot be used for future room allocations.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-check-circle me-2"></i>
+                {% if object %}
+                    Update Block
+                {% else %}
+                    Create Block
+                {% endif %}
+            </button>
+            <a href="{% url 'block_list' %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

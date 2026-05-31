@@ -1,0 +1,17 @@
+ATTENDANCE_MANAGEMENT_ROLES = [
+
+    "ADMIN",
+
+    "WARDEN",
+
+]
+
+LEAVE_REQUEST_ROLES = [
+
+    "ADMIN",
+
+    "WARDEN",
+
+    "STUDENT",
+
+]

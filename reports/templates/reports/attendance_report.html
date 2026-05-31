@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}
+Attendance Report
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <h2 class="fw-bold mb-4">
+        Attendance Report
+    </h2>
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <form method="GET">
+
+                {{ form.as_p }}
+
+                <button class="btn btn-primary">
+                    Generate Report
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body">
+
+                    <h5>Total Records</h5>
+
+                    <h3>{{ summary.total }}</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body">
+
+                    <h5>Present</h5>
+
+                    <h3>{{ summary.present }}</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body">
+
+                    <h5>Absent</h5>
+
+                    <h3>{{ summary.absent }}</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

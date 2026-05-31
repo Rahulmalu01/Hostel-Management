@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}
+Fee Report
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <h2 class="fw-bold mb-4">
+        Fee Report
+    </h2>
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <form method="GET">
+
+                {{ form.as_p }}
+
+                <button class="btn btn-primary">
+                    Generate Report
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <h4>
+
+                Total Fee Collection
+
+            </h4>
+
+            <h2>
+
+                ₹{{ fees.total|default:"0" }}
+
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

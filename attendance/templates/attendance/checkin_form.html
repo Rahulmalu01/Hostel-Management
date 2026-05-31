@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}
+Check In / Check Out
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <h2 class="fw-bold mb-4">
+
+        Check In / Check Out Entry
+
+    </h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="row">
+
+            <div class="col-lg-8">
+
+                <div class="card shadow-sm border-0">
+
+                    <div class="card-header bg-white">
+
+                        Entry Details
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Student
+
+                            </label>
+
+                            {{ form.student }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Check Out Time
+
+                            </label>
+
+                            {{ form.check_out }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Check In Time
+
+                            </label>
+
+                            {{ form.check_in }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Purpose
+
+                            </label>
+
+                            {{ form.purpose }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Remarks
+
+                            </label>
+
+                            {{ form.remarks }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card shadow-sm border-0">
+
+                    <div class="card-header bg-white">
+
+                        Instructions
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <ul>
+
+                            <li>
+                                Record exact timings.
+                            </li>
+
+                            <li>
+                                Mention valid purpose.
+                            </li>
+
+                            <li>
+                                Update return time when student arrives.
+                            </li>
+
+                            <li>
+                                Used for hostel security tracking.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button
+            type="submit"
+            class="btn btn-success mt-4">
+
+            Save Entry
+
+        </button>
+
+        <a href="{% url 'checkin_list' %}"
+           class="btn btn-secondary mt-4">
+
+            Cancel
+
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

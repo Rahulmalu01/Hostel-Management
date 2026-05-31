@@ -1,0 +1,81 @@
+:root{
+    --primary:#2563eb;
+    --secondary:#1e293b;
+    --light:#f8fafc;
+}
+
+body{
+    overflow-x:hidden;
+}
+
+/* Hero */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b,
+        #2563eb
+    );
+    color:white;
+}
+
+.hero-title{
+    font-size:4rem;
+    font-weight:700;
+}
+
+.hero-subtitle{
+    font-size:1.2rem;
+    opacity:0.9;
+}
+
+/* Statistics */
+
+.stats{
+    background:#f8fafc;
+}
+
+.stat-card{
+    text-align:center;
+    padding:30px;
+}
+
+.stat-card h2{
+    font-size:3rem;
+    font-weight:700;
+}
+
+/* Feature Cards */
+
+.feature-card{
+    border:none;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-10px);
+}
+
+/* Facilities */
+
+.facility-card{
+    border-radius:15px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.facility-card:hover{
+    transform:scale(1.03);
+}
+
+/* CTA */
+
+.cta{
+    background:#0f172a;
+    color:white;
+}

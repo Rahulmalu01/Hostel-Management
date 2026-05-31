@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+
+{% block title %}
+Check In / Check Out Logs
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                Check In / Check Out Logs
+            </h2>
+
+            <p class="text-muted mb-0">
+                Monitor student movement and hostel entry/exit records.
+            </p>
+
+        </div>
+
+        <a href="{% url 'checkin_create' %}"
+           class="btn btn-primary">
+
+            <i class="bi bi-plus-circle me-2"></i>
+
+            New Entry
+
+        </a>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        Total Logs
+                    </small>
+
+                    <h3 class="fw-bold">
+
+                        {{ logs.count }}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        Currently Outside
+                    </small>
+
+                    <h3 class="fw-bold text-danger">
+
+                        {{ outside_count }}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        Returned Today
+                    </small>
+
+                    <h3 class="fw-bold text-success">
+
+                        {{ returned_today }}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        Today's Entries
+                    </small>
+
+                    <h3 class="fw-bold text-primary">
+
+                        {{ today_entries }}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Table -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Student</th>
+                            <th>Check Out</th>
+                            <th>Check In</th>
+                            <th>Purpose</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for log in logs %}
+
+                        <tr>
+
+                            <td>
+
+                                <strong>
+
+                                    {{ log.student.student_id }}
+
+                                </strong>
+
+                                <br>
+
+                                <small>
+
+                                    {{ log.student.user.get_full_name }}
+
+                                </small>
+
+                            </td>
+
+                            <td>
+
+                                {% if log.check_out %}
+
+                                    {{ log.check_out|date:"d M Y H:i" }}
+
+                                {% else %}
+
+                                    -
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if log.check_in %}
+
+                                    {{ log.check_in|date:"d M Y H:i" }}
+
+                                {% else %}
+
+                                    -
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {{ log.purpose|truncatechars:30 }}
+
+                            </td>
+
+                            <td>
+
+                                {% if log.is_inside_hostel %}
+
+                                <span class="badge bg-danger">
+
+                                    Outside Hostel
+
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-success">
+
+                                    Returned
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a href="{% url 'checkin_detail' log.id %}"
+                                   class="btn btn-sm btn-primary">
+
+                                    View
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="text-center py-4">
+
+                                No records found.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

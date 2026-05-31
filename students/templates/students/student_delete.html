@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ student.student_id }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="row">
+
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body text-center">
+
+                    {% if student.profile_picture %}
+
+                    <img
+                        src="{{ student.profile_picture.url }}"
+                        class="rounded-circle mb-3"
+                        width="150"
+                        height="150"
+                    >
+
+                    {% endif %}
+
+                    <h4>
+
+                        {{ student.user.get_full_name }}
+
+                    </h4>
+
+                    <p class="text-muted">
+
+                        {{ student.student_id }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body">
+
+                    <table class="table">
+
+                        <tr>
+                            <th>Roll Number</th>
+                            <td>{{ student.roll_number }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Course</th>
+                            <td>{{ student.course }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Department</th>
+                            <td>{{ student.department }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Year</th>
+                            <td>{{ student.get_year_display }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Phone</th>
+                            <td>{{ student.phone_number }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Parent</th>
+                            <td>{{ student.parent_name }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Parent Phone</th>
+                            <td>{{ student.parent_phone }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="card border-0 shadow-sm mt-4">
+
+                <div class="card-header bg-white">
+
+                    Allocation History
+
+                </div>
+
+                <div class="card-body">
+
+                    {% for allocation in allocations %}
+
+                    <div class="border-bottom pb-2 mb-2">
+
+                        <strong>
+
+                            {{ allocation.bed.room.room_number }}
+
+                        </strong>
+
+                        -
+
+                        {{ allocation.status }}
+
+                    </div>
+
+                    {% empty %}
+
+                    No allocations found.
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

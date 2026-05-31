@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if object %}
+Edit Student
+{% else %}
+Add Student
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <h2 class="fw-bold mb-4">
+
+        {% if object %}
+            Edit Student
+        {% else %}
+            Add Student
+        {% endif %}
+
+    </h2>
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="row">
+
+            <div class="col-lg-8">
+
+                <div class="card border-0 shadow-sm mb-4">
+
+                    <div class="card-header bg-white">
+                        Basic Information
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>User Account</label>
+                                {{ form.user }}
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>Student ID</label>
+                                {{ form.student_id }}
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>Roll Number</label>
+                                {{ form.roll_number }}
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>Course</label>
+                                {{ form.course }}
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>Department</label>
+                                {{ form.department }}
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>Year</label>
+                                {{ form.year }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-header bg-white">
+                        Contact Information
+                    </div>
+
+                    <div class="card-body">
+
+                        {{ form.phone_number }}
+
+                        <br>
+
+                        {{ form.parent_name }}
+
+                        <br>
+
+                        {{ form.parent_phone }}
+
+                        <br>
+
+                        {{ form.emergency_contact }}
+
+                        <br>
+
+                        {{ form.address }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-header bg-white">
+                        Profile
+                    </div>
+
+                    <div class="card-body">
+
+                        {{ form.profile_picture }}
+
+                        <hr>
+
+                        {{ form.gender }}
+
+                        <br><br>
+
+                        {{ form.date_of_birth }}
+
+                        <br><br>
+
+                        {{ form.blood_group }}
+
+                        <br><br>
+
+                        {{ form.status }}
+
+                        <br><br>
+
+                        <div class="form-check">
+
+                            {{ form.is_active }}
+
+                            <label>
+                                Active
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button
+            class="btn btn-primary mt-4">
+
+            Save Student
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

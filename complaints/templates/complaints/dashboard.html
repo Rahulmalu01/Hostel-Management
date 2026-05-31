@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}
+Complaint Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                Complaint Dashboard
+            </h2>
+
+            <p class="text-muted">
+                Overview of hostel complaints and resolution status.
+            </p>
+
+        </div>
+
+        <a href="{% url 'complaint_create' %}"
+           class="btn btn-primary">
+
+            <i class="bi bi-plus-circle me-2"></i>
+            New Complaint
+
+        </a>
+
+    </div>
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        Total Complaints
+                    </small>
+
+                    <h2 class="fw-bold">
+
+                        {{ total_complaints }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        Open
+                    </small>
+
+                    <h2 class="fw-bold text-danger">
+
+                        {{ open_complaints }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        In Progress
+                    </small>
+
+                    <h2 class="fw-bold text-warning">
+
+                        {{ in_progress }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        Resolved
+                    </small>
+
+                    <h2 class="fw-bold text-success">
+
+                        {{ resolved_complaints }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white">
+
+            Recent Complaints
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Student</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for complaint in recent_complaints %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ complaint.complaint_id }}
+
+                            </td>
+
+                            <td>
+
+                                {{ complaint.student.user.get_full_name }}
+
+                            </td>
+
+                            <td>
+
+                                {{ complaint.category.name }}
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-{{ complaint.priority_badge }}">
+
+                                    {{ complaint.priority }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                {{ complaint.get_status_display }}
+
+                            </td>
+
+                            <td>
+
+                                <a href="{% url 'complaint_detail' complaint.id %}"
+                                   class="btn btn-sm btn-primary">
+
+                                    View
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

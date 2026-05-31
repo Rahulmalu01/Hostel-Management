@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}
+Receipt
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-5">
+
+            <div class="text-center mb-4">
+
+                <h1 class="fw-bold">
+
+                    PAYMENT RECEIPT
+
+                </h1>
+
+                <p class="text-muted">
+
+                    Hostel Management System
+
+                </p>
+
+            </div>
+
+            <hr>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <h5>
+
+                        Receipt Information
+
+                    </h5>
+
+                    <p>
+
+                        <strong>Receipt No:</strong>
+
+                        {{ receipt.receipt_number }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Date:</strong>
+
+                        {{ receipt.generated_at|date:"d M Y H:i" }}
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <h5>
+
+                        Student Information
+
+                    </h5>
+
+                    <p>
+
+                        <strong>Name:</strong>
+
+                        {{ receipt.payment.invoice.student.user.get_full_name }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Student ID:</strong>
+
+                        {{ receipt.payment.invoice.student.student_id }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <table class="table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Description</th>
+                        <th>Invoice</th>
+                        <th>Amount</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+
+                            {{ receipt.payment.invoice.fee_structure.name }}
+
+                        </td>
+
+                        <td>
+
+                            {{ receipt.payment.invoice.invoice_number }}
+
+                        </td>
+
+                        <td>
+
+                            ₹{{ receipt.payment.amount }}
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="text-end mt-4">
+
+                <h3 class="text-success">
+
+                    Total Paid:
+                    ₹{{ receipt.payment.amount }}
+
+                </h3>
+
+            </div>
+
+            <hr>
+
+            <div class="text-center mt-5">
+
+                <p class="text-muted">
+
+                    This is a computer-generated receipt.
+
+                </p>
+
+            </div>
+
+            <div class="text-center">
+
+                <button
+                    onclick="window.print();"
+                    class="btn btn-primary">
+
+                    Print Receipt
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

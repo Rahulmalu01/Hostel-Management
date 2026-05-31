@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Room Management{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Dashboard</a></li>
+            <li class="breadcrumb-item active">Rooms</li>
+        </ol>
+    </nav>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Room Management</h2>
+            <p class="text-muted mb-0">Manage hostel rooms, capacities and occupancy.</p>
+        </div>
+        <a href="{% url 'room_create' %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i>Add Room
+        </a>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <small class="text-muted">Total Rooms</small>
+                    <h2 class="fw-bold">{{ rooms.count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <small class="text-muted">Active Rooms</small>
+                    <h2 class="fw-bold text-success">{{ rooms.count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <small class="text-muted">Occupied Beds</small>
+                    <h2 class="fw-bold text-danger">{{ occupied_beds }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <small class="text-muted">Available Beds</small>
+                    <h2 class="fw-bold text-primary">{{ available_beds }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <form method="GET">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <input type="text" class="form-control" name="search" placeholder="Search room number..." value="{{ request.GET.search }}">
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-primary w-100">Search</button>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="{% url 'room_list' %}" class="btn btn-outline-secondary w-100">Reset</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            {% if rooms %}
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Room</th>
+                            <th>Location</th>
+                            <th>Type</th>
+                            <th>Capacity</th>
+                            <th>Occupancy</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for room in rooms %}
+                        <tr>
+                            <td>
+                                <strong>
+                                    {{ room.room_number }}
+                                </strong>
+                            </td>
+                            <td><small>{{ room.floor.block.hostel.name }} → {{ room.floor.block.name }} → Floor {{ room.floor.floor_number }}</small></td>
+                            <td>{{ room.get_room_type_display }}</td>
+                            <td>{{ room.capacity }}</td>
+                            <td>
+                                <div class="mb-1">{{ room.occupied_beds }}/{{ room.capacity }}</div>
+                                <div class="progress" style="height:8px;">
+                                    <div class="progress-bar" role="progressbar" style="width:{{ room.occupancy_percentage }}%"></div>
+                                </div>
+                            </td>
+                            <td>
+                                {% if room.is_active %}
+                                <span class="badge bg-success">Active</span>
+                                {% else %}
+                                <span class="badge bg-danger">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button class="btn btn-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">Actions</button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="{% url 'room_detail' room.id %}">View</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'room_update' room.id %}">Edit</a></li>
+                                        <li><a class="dropdown-item text-danger" href="{% url 'room_delete' room.id %}">Delete</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <h4>No Rooms Found</h4>
+                <p class="text-muted">Create your first room.</p>
+                <a href="{% url 'room_create' %}" class="btn btn-primary">Create Room</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

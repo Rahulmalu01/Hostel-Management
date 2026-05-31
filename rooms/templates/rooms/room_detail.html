@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Room {{ room.room_number }}{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between mb-4">
+        <div>
+            <h2 class="fw-bold">Room {{ room.room_number }}</h2>
+            <p class="text-muted">{{ room.get_room_type_display }}</p>
+        </div>
+        <div><a href="{% url 'room_update' room.id %}" class="btn btn-warning">Edit</a></div>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <small class="text-muted">Capacity</small>
+                    <h2>{{ room.capacity }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <small class="text-muted">Occupied Beds</small>
+                    <h2>{{ room.occupied_beds }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <small class="text-muted">Available Beds</small>
+                    <h2>{{ room.available_beds }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <th>Room Number</th>
+                                <td>{{ room.room_number }}</td>
+                            </tr>
+                            <tr>
+                                <th>Room Type</th>
+                                <td>{{ room.get_room_type_display }}</td>
+                            </tr>
+                            <tr>
+                                <th>Hostel</th>
+                                <td>{{ room.floor.block.hostel.name }}</td>
+                            </tr>
+                            <tr>
+                                <th>Block</th>
+                                <td>{{ room.floor.block.name }}</td>
+                            </tr>
+                            <tr>
+                                <th>Floor</th>
+                                <td>{{ room.floor.floor_number }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">Beds</div>
+                <div class="card-body">
+                    {% for bed in beds %}
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>{{ bed.bed_number }}</span>
+                        {% if bed.is_occupied %}
+                        <span class="badge bg-danger">Occupied</span>
+                        {% else %}
+                        <span class="badge bg-success">Available</span>
+                        {% endif %}
+                    </div>
+                    {% empty %}
+                    No beds available.
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

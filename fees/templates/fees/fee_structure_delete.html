@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}
+Delete Fee Structure
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card border-danger shadow-sm">
+
+                <div class="card-header bg-danger text-white">
+
+                    <h4>
+
+                        Delete Fee Structure
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="alert alert-danger">
+
+                        This action will deactivate the fee structure.
+
+                    </div>
+
+                    <h5>
+
+                        {{ object.name }}
+
+                    </h5>
+
+                    <p>
+
+                        Fee Type:
+                        {{ object.get_fee_type_display }}
+
+                    </p>
+
+                    <p>
+
+                        Amount:
+                        ₹{{ object.amount }}
+
+                    </p>
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger">
+
+                            Confirm Deactivate
+
+                        </button>
+
+                        <a href="{% url 'fee_structure_list' %}"
+                           class="btn btn-secondary">
+
+                            Cancel
+
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

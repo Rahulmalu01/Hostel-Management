@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}
+Occupancy Report
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <h2 class="fw-bold mb-4">
+        Occupancy Report
+    </h2>
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <form method="GET">
+
+                {{ form.as_p }}
+
+                <button class="btn btn-primary">
+                    Generate Report
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5>Total Beds</h5>
+                    <h3>{{ report.total_beds }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5>Occupied Beds</h5>
+                    <h3>{{ report.occupied_beds }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5>Vacant Beds</h5>
+                    <h3>{{ report.vacant_beds }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5>Occupancy %</h5>
+                    <h3>{{ report.occupancy_percentage }}%</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

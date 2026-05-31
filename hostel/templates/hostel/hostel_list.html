@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Hostel Management{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Dashboard</a></li>
+            <li class="breadcrumb-item active">Hostels</li>
+        </ol>
+    </nav>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Hostel Management</h2>
+            <p class="text-muted mb-0">Manage hostels, capacities and infrastructure.</p>
+        </div>
+        <div>
+            <a href="{% url 'hostel_create' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-2"></i>Add Hostel
+            </a>
+        </div>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Hostels</h6>
+                    <h2 class="fw-bold">{{ hostels.count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Active Hostels</h6>
+                    <h2 class="fw-bold text-success">
+                        {% for hostel in hostels %}
+                        {% if hostel.is_active %}
+                        {% endif %}
+                        {% endfor %}
+                        {{ hostels|length }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Capacity</h6>
+                    <h2 class="fw-bold text-primary">
+                        {% for hostel in hostels %}
+                        {% endfor %}
+                    </h2>
+                    <small>Capacity data</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Blocks & Floors</h6>
+                    <h2 class="fw-bold text-info">{{ block_count }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <form method="GET">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <input type="text" name="search" value="{{ request.GET.search }}" class="form-control" placeholder="Search hostels...">
+                    </div>
+                    <div class="col-md-2">
+                        <select name="type" class="form-select">
+                            <option value="">All Types</option>
+                            <option value="MALE">Male</option>
+                            <option value="FEMALE">Female</option>
+                            <option value="MIXED">Mixed</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-primary w-100">Search</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            {% if hostels %}
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Hostel</th>
+                            <th>Code</th>
+                            <th>Type</th>
+                            <th>Capacity</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for hostel in hostels %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    {% if hostel.image %}
+                                    <img src="{{ hostel.image.url }}" class="rounded me-3" width="50" height="50">
+                                    {% endif %}
+                                    <div>
+                                        <strong>{{ hostel.name }}</strong><br>
+                                        <small class="text-muted">Created:{{ hostel.created_at|date:"d M Y" }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{ hostel.code }}</td>
+                            <td>{{ hostel.get_hostel_type_display }}</td>
+                            <td>{{ hostel.total_capacity }}</td>
+                            <td>
+                                {% if hostel.is_active %}
+                                <span class="badge bg-success">Active</span>
+                                {% else %}
+                                <span class="badge bg-danger">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button class="btn btn-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">Actions</button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="{% url 'hostel_detail' hostel.pk %}">View</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'hostel_update' hostel.pk %}">Edit</a></li>
+                                        <li><a class="dropdown-item text-danger" href="{% url 'hostel_delete' hostel.pk %}">Delete</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <h4>No Hostels Found</h4>
+                <p class="text-muted">Start by creating your first hostel.</p>
+                <a href="{% url 'hostel_create' %}" class="btn btn-primary">Create Hostel</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

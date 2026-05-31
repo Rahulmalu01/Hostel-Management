@@ -1,0 +1,358 @@
+{% extends "base.html" %}
+
+{% block title %}
+Gate Pass Details
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold">
+
+            Gate Pass Details
+
+        </h2>
+
+        <a href="{% url 'gatepass_list' %}"
+           class="btn btn-secondary">
+
+            Back
+
+        </a>
+
+    </div>
+
+    <!-- Gate Pass Information -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-white">
+
+            Gate Pass Information
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table">
+
+                <tr>
+
+                    <th width="250">
+                        Gate Pass Number
+                    </th>
+
+                    <td>
+
+                        {{ gatepass.gatepass_number }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Request ID
+                    </th>
+
+                    <td>
+
+                        {{ gatepass.visit_request.request_id }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <td>
+
+                        {% if gatepass.check_in_time and not gatepass.check_out_time %}
+
+                        <span class="badge bg-success">
+
+                            Visitor Inside
+
+                        </span>
+
+                        {% elif gatepass.check_out_time %}
+
+                        <span class="badge bg-secondary">
+
+                            Visit Completed
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-warning">
+
+                            Waiting For Check-In
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Visitor Information -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-white">
+
+            Visitor Information
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table">
+
+                <tr>
+
+                    <th width="250">
+                        Visitor Name
+                    </th>
+
+                    <td>
+
+                        {{ gatepass.visit_request.visitor.full_name }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Phone Number
+                    </th>
+
+                    <td>
+
+                        {{ gatepass.visit_request.visitor.phone_number }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Relationship
+                    </th>
+
+                    <td>
+
+                        {{ gatepass.visit_request.visitor.get_relationship_display }}
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Student Information -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-white">
+
+            Student Information
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table">
+
+                <tr>
+
+                    <th width="250">
+                        Student ID
+                    </th>
+
+                    <td>
+
+                        {{ gatepass.visit_request.student.student_id }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Student Name
+                    </th>
+
+                    <td>
+
+                        {{ gatepass.visit_request.student.user.get_full_name }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Visit Date
+                    </th>
+
+                    <td>
+
+                        {{ gatepass.visit_request.visit_date }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Purpose
+                    </th>
+
+                    <td>
+
+                        {{ gatepass.visit_request.purpose }}
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Security Information -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-white">
+
+            Security Information
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table">
+
+                <tr>
+
+                    <th width="250">
+                        Check-In Time
+                    </th>
+
+                    <td>
+
+                        {{ gatepass.check_in_time|default:"Not Checked In" }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Check-Out Time
+                    </th>
+
+                    <td>
+
+                        {{ gatepass.check_out_time|default:"Not Checked Out" }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Security Remarks
+                    </th>
+
+                    <td>
+
+                        {{ gatepass.security_remarks|default:"-" }}
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Actions -->
+
+    {% if request.user.role == "SECURITY" or request.user.role == "ADMIN" %}
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body text-center">
+
+            {% if not gatepass.check_in_time %}
+
+            <a href="{% url 'gatepass_checkin' gatepass.id %}"
+               class="btn btn-success btn-lg">
+
+                Check In Visitor
+
+            </a>
+
+            {% elif not gatepass.check_out_time %}
+
+            <a href="{% url 'gatepass_checkout' gatepass.id %}"
+               class="btn btn-danger btn-lg">
+
+                Check Out Visitor
+
+            </a>
+
+            {% else %}
+
+            <span class="badge bg-success fs-6">
+
+                Visit Completed Successfully
+
+            </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

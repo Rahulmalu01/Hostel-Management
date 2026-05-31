@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}
+Update Complaint
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <h2 class="fw-bold mb-4">
+
+        Update Complaint
+
+    </h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Assign To
+                    </label>
+
+                    {{ form.assigned_to }}
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Status
+                    </label>
+
+                    {{ form.status }}
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Resolution Notes
+                    </label>
+
+                    {{ form.resolution_notes }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button type="submit"
+                class="btn btn-success mt-4">
+
+            Update Complaint
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

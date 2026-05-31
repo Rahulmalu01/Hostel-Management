@@ -1,0 +1,17 @@
+COMPLAINT_MANAGEMENT_ROLES = [
+
+    "ADMIN",
+
+    "WARDEN",
+
+]
+
+COMPLAINT_CREATE_ROLES = [
+
+    "ADMIN",
+
+    "WARDEN",
+
+    "STUDENT",
+
+]

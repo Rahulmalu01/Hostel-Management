@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+
+{% block title %}
+Invoices
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- Breadcrumb -->
+
+    <nav aria-label="breadcrumb">
+
+        <ol class="breadcrumb">
+
+            <li class="breadcrumb-item">
+                <a href="{% url 'home' %}">
+                    Dashboard
+                </a>
+            </li>
+
+            <li class="breadcrumb-item active">
+                Invoices
+            </li>
+
+        </ol>
+
+    </nav>
+
+    <!-- Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                Invoice Management
+            </h2>
+
+            <p class="text-muted">
+                Manage student fee invoices and dues.
+            </p>
+
+        </div>
+
+        <a href="{% url 'invoice_create' %}"
+           class="btn btn-primary">
+
+            <i class="bi bi-plus-circle me-2"></i>
+
+            Generate Invoice
+
+        </a>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        Total Invoiced
+                    </small>
+
+                    <h2 class="fw-bold text-primary">
+                        ₹{{ total_amount }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        Total Collected
+                    </small>
+
+                    <h2 class="fw-bold text-success">
+                        ₹{{ total_paid }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        Outstanding Dues
+                    </small>
+
+                    <h2 class="fw-bold text-danger">
+                        ₹{{ total_due }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Table -->
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Invoice No</th>
+                            <th>Student</th>
+                            <th>Fee Type</th>
+                            <th>Total</th>
+                            <th>Paid</th>
+                            <th>Balance</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for invoice in invoices %}
+
+                        <tr>
+
+                            <td>
+
+                                <strong>
+                                    {{ invoice.invoice_number }}
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                {{ invoice.student.user.get_full_name }}
+
+                                <br>
+
+                                <small class="text-muted">
+
+                                    {{ invoice.student.student_id }}
+
+                                </small>
+
+                            </td>
+
+                            <td>
+
+                                {{ invoice.fee_structure.name }}
+
+                            </td>
+
+                            <td>
+
+                                ₹{{ invoice.amount }}
+
+                            </td>
+
+                            <td class="text-success">
+
+                                ₹{{ invoice.amount_paid }}
+
+                            </td>
+
+                            <td class="text-danger">
+
+                                ₹{{ invoice.balance }}
+
+                            </td>
+
+                            <td>
+
+                                {{ invoice.due_date }}
+
+                            </td>
+
+                            <td>
+
+                                {% if invoice.status == "PAID" %}
+
+                                <span class="badge bg-success">
+                                    Paid
+                                </span>
+
+                                {% elif invoice.status == "PARTIAL" %}
+
+                                <span class="badge bg-warning">
+                                    Partial
+                                </span>
+
+                                {% elif invoice.status == "OVERDUE" %}
+
+                                <span class="badge bg-danger">
+                                    Overdue
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-secondary">
+                                    Pending
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a href="{% url 'invoice_detail' invoice.id %}"
+                                   class="btn btn-sm btn-primary">
+
+                                    View
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="9"
+                                class="text-center py-4">
+
+                                No invoices found.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

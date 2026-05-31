@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="col-md-5 mx-auto">
+
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <h3>Email Verification</h3>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <input
+                        type="text"
+                        name="otp"
+                        class="form-control mb-3"
+                        placeholder="Enter OTP">
+
+                    <button
+                        class="btn btn-primary">
+
+                        Verify
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

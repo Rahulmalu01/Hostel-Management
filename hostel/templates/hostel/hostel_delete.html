@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Delete Hostel{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'hostel_list' %}">Hostels</a></li>
+            <li class="breadcrumb-item active">Delete</li>
+        </ol>
+    </nav>
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-danger shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Delete Hostel
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-danger">
+                        <strong>Warning!</strong>This action cannot be undone.
+                    </div>
+                    <p class="mb-4">You are about to permanently delete the hostel:</p>
+                    <div class="card bg-light border-0 mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h4 class="fw-bold">{{ object.name }}</h4>
+                                    <p class="mb-2"><strong>Code:</strong>{{ object.code }}</p>
+                                    <p class="mb-2"><strong>Type:</strong>{{ object.get_hostel_type_display }}</p>
+                                    <p class="mb-0"><strong>Capacity:</strong>{{ object.total_capacity }}</p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    {% if object.image %}
+                                    <img src="{{ object.image.url }}" class="img-fluid rounded shadow-sm" style="max-height:120px;">
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <h5>Deleting this hostel may also remove:</h5>
+                        <ul>
+                            <li>Associated Blocks</li>
+                            <li>Associated Floors</li>
+                            <li>Related Room Data</li>
+                            <li>Allocation History</li>
+                            <li>Future Reports</li>
+                        </ul>
+                    </div>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash me-2"></i>Confirm Delete
+                            </button>
+                            <a href="{% url 'hostel_detail' object.pk %}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="card border-warning shadow-sm mt-4">
+                <div class="card-body">
+                    <h5 class="text-warning">Recommended Alternative</h5>
+                    <p class="mb-0">Instead of deleting a hostel, consider marking it as <strong>Inactive</strong>. This preserves historical records while preventing new allocations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

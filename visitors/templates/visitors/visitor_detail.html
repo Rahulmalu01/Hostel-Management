@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}
+Visitor Details
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white">
+
+            Visitor Information
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    {% if visitor.photo %}
+
+                    <img src="{{ visitor.photo.url }}"
+                         class="img-fluid rounded">
+
+                    {% endif %}
+
+                </div>
+
+                <div class="col-md-8">
+
+                    <table class="table">
+
+                        <tr>
+                            <th>Name</th>
+                            <td>{{ visitor.full_name }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Phone</th>
+                            <td>{{ visitor.phone_number }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ visitor.email|default:"-" }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Relationship</th>
+                            <td>{{ visitor.get_relationship_display }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Address</th>
+                            <td>{{ visitor.address }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

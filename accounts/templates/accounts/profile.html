@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h2>{{ request.user.username }}</h2>
+
+            <hr>
+
+            <p>
+                Email:
+                {{ request.user.email }}
+            </p>
+
+            <p>
+                Phone:
+                {{ request.user.phone_number }}
+            </p>
+
+            <p>
+                Role:
+                {{ request.user.role }}
+            </p>
+
+            <p>
+
+                Email Verified:
+
+                {% if request.user.email_verified %}
+                    ✅
+                {% else %}
+                    ❌
+                {% endif %}
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

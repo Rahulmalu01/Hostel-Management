@@ -1,0 +1,6 @@
+REPORT_ACCESS_ROLES = [
+
+    "ADMIN",
+    "WARDEN",
+
+]

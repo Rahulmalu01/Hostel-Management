@@ -1,0 +1,15 @@
+NOTIFICATION_ACCESS_ROLES = [
+
+    "ADMIN",
+    "WARDEN",
+    "STUDENT",
+    "SECURITY",
+
+]
+
+ANNOUNCEMENT_MANAGEMENT_ROLES = [
+
+    "ADMIN",
+    "WARDEN",
+
+]

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Delete Bed{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-danger shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="bi bi-exclamation-triangle-fill me-2"></i>Delete Bed</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-danger">This action cannot be undone.</div>
+                    <div class="card bg-light border-0 mb-4">
+                        <div class="card-body">
+                            <h5>Bed {{ object.bed_number }}</h5>
+                            <p class="mb-2"><strong>Room:</strong>{{ object.room.room_number }}</p>
+                            <p class="mb-2"><strong>Occupancy:</strong>
+                                {% if object.is_occupied %}
+                                    Occupied
+                                {% else %}
+                                    Available
+                                {% endif %}
+                            </p>
+                            <p class="mb-0"><strong>Status:</strong>
+                                {% if object.is_active %}
+                                    Active
+                                {% else %}
+                                    Inactive
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <h5>Warning</h5>
+                        <ul>
+                            <li>Bed allocation history may be affected.</li>
+                            <li>Reports may lose references.</li>
+                            <li>Future allocations cannot use this bed.</li>
+                        </ul>
+                    </div>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <button class="btn btn-danger">Confirm Delete</button>
+                        <a href="{% url 'bed_list' %}" class="btn btn-outline-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+            <div class="card border-warning shadow-sm mt-4">
+                <div class="card-body">
+                    <h5 class="text-warning">Recommended Alternative</h5>
+                    <p class="mb-0">Instead of deleting a bed, mark it as <strong>Inactive</strong> to preserve allocation history and reporting accuracy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

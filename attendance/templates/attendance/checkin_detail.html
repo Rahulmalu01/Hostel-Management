@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}
+Check In / Check Out Details
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold">
+
+            Check In / Check Out Details
+
+        </h2>
+
+        <a href="{% url 'checkin_list' %}"
+           class="btn btn-secondary">
+
+            Back
+
+        </a>
+
+    </div>
+
+    <div class="row">
+
+        <!-- Student Information -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-white">
+
+                    Student Information
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table">
+
+                        <tr>
+
+                            <th>Student ID</th>
+
+                            <td>
+
+                                {{ log.student.student_id }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Name</th>
+
+                            <td>
+
+                                {{ log.student.user.get_full_name }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Course</th>
+
+                            <td>
+
+                                {{ log.student.course }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Department</th>
+
+                            <td>
+
+                                {{ log.student.department }}
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Entry Information -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-white">
+
+                    Entry Information
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table">
+
+                        <tr>
+
+                            <th>Check Out</th>
+
+                            <td>
+
+                                {{ log.check_out|date:"d M Y H:i" }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Check In</th>
+
+                            <td>
+
+                                {% if log.check_in %}
+
+                                    {{ log.check_in|date:"d M Y H:i" }}
+
+                                {% else %}
+
+                                    Not Returned
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Purpose</th>
+
+                            <td>
+
+                                {{ log.purpose }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Status</th>
+
+                            <td>
+
+                                {% if log.is_inside_hostel %}
+
+                                <span class="badge bg-danger">
+
+                                    Outside Hostel
+
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-success">
+
+                                    Returned
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Remarks</th>
+
+                            <td>
+
+                                {{ log.remarks|default:"-" }}
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

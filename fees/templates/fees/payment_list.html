@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}
+Generate Invoice
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <h2 class="fw-bold mb-4">
+
+        Generate Invoice
+
+    </h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="row">
+
+            <div class="col-lg-8">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-header bg-white">
+
+                        Invoice Information
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Student
+
+                            </label>
+
+                            {{ form.student }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Fee Structure
+
+                            </label>
+
+                            {{ form.fee_structure }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Amount
+
+                            </label>
+
+                            {{ form.amount }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Due Date
+
+                            </label>
+
+                            {{ form.due_date }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Remarks
+
+                            </label>
+
+                            {{ form.remarks }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-header bg-white">
+
+                        Guidelines
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <ul>
+
+                            <li>
+                                Verify student information.
+                            </li>
+
+                            <li>
+                                Select correct fee structure.
+                            </li>
+
+                            <li>
+                                Set appropriate due date.
+                            </li>
+
+                            <li>
+                                Invoice number is generated automatically.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button
+            type="submit"
+            class="btn btn-primary mt-4">
+
+            Generate Invoice
+
+        </button>
+
+        <a href="{% url 'invoice_list' %}"
+           class="btn btn-secondary mt-4">
+
+            Cancel
+
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

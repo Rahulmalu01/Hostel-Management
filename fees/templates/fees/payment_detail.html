@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}
+Payment Details
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold">
+
+            Payment Details
+
+        </h2>
+
+        {% if payment.receipt %}
+
+        <a href="{% url 'receipt_detail' payment.receipt.id %}"
+           class="btn btn-success">
+
+            View Receipt
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            <table class="table">
+
+                <tr>
+
+                    <th>Student</th>
+
+                    <td>
+
+                        {{ payment.invoice.student.user.get_full_name }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Student ID</th>
+
+                    <td>
+
+                        {{ payment.invoice.student.student_id }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Invoice</th>
+
+                    <td>
+
+                        {{ payment.invoice.invoice_number }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Amount Paid</th>
+
+                    <td class="text-success">
+
+                        ₹{{ payment.amount }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Method</th>
+
+                    <td>
+
+                        {{ payment.get_payment_method_display }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Transaction ID</th>
+
+                    <td>
+
+                        {{ payment.transaction_id|default:"-" }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Payment Date</th>
+
+                    <td>
+
+                        {{ payment.paid_at }}
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Remarks</th>
+
+                    <td>
+
+                        {{ payment.remarks|default:"-" }}
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

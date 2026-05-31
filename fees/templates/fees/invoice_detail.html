@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+
+{% block title %}
+Invoice Details
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                {{ invoice.invoice_number }}
+
+            </h2>
+
+            <p class="text-muted">
+
+                Invoice Details
+
+            </p>
+
+        </div>
+
+        {% if invoice.balance > 0 %}
+
+        <a href="{% url 'payment_create' %}"
+           class="btn btn-success">
+
+            Record Payment
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    <div class="row">
+
+        <!-- Student Info -->
+
+        <div class="col-lg-6">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white">
+
+                    Student Information
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table">
+
+                        <tr>
+
+                            <th>Student ID</th>
+
+                            <td>
+
+                                {{ invoice.student.student_id }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Name</th>
+
+                            <td>
+
+                                {{ invoice.student.user.get_full_name }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Course</th>
+
+                            <td>
+
+                                {{ invoice.student.course }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Department</th>
+
+                            <td>
+
+                                {{ invoice.student.department }}
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Invoice Info -->
+
+        <div class="col-lg-6">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white">
+
+                    Invoice Information
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table">
+
+                        <tr>
+
+                            <th>Fee Structure</th>
+
+                            <td>
+
+                                {{ invoice.fee_structure.name }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Total Amount</th>
+
+                            <td>
+
+                                ₹{{ invoice.amount }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Amount Paid</th>
+
+                            <td class="text-success">
+
+                                ₹{{ invoice.amount_paid }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Balance</th>
+
+                            <td class="text-danger">
+
+                                ₹{{ invoice.balance }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Due Date</th>
+
+                            <td>
+
+                                {{ invoice.due_date }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Status</th>
+
+                            <td>
+
+                                {% if invoice.status == "PAID" %}
+
+                                <span class="badge bg-success">
+                                    Paid
+                                </span>
+
+                                {% elif invoice.status == "PARTIAL" %}
+
+                                <span class="badge bg-warning">
+                                    Partial
+                                </span>
+
+                                {% elif invoice.status == "OVERDUE" %}
+
+                                <span class="badge bg-danger">
+                                    Overdue
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-secondary">
+                                    Pending
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Payment History -->
+
+    <div class="card border-0 shadow-sm mt-4">
+
+        <div class="card-header bg-white">
+
+            Payment History
+
+        </div>
+
+        <div class="card-body">
+
+            {% if invoice.payments.all %}
+
+            <table class="table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Transaction ID</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for payment in invoice.payments.all %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ payment.paid_at }}
+
+                        </td>
+
+                        <td>
+
+                            ₹{{ payment.amount }}
+
+                        </td>
+
+                        <td>
+
+                            {{ payment.get_payment_method_display }}
+
+                        </td>
+
+                        <td>
+
+                            {{ payment.transaction_id|default:"-" }}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <p class="text-muted">
+
+                No payments recorded yet.
+
+            </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

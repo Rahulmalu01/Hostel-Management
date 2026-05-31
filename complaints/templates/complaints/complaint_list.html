@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}
+Complaints
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold">
+
+            Complaints
+
+        </h2>
+
+        <a href="{% url 'complaint_create' %}"
+           class="btn btn-primary">
+
+            Create Complaint
+
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Assigned To</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for complaint in complaints %}
+
+                        <tr>
+
+                            <td>{{ complaint.complaint_id }}</td>
+
+                            <td>{{ complaint.title }}</td>
+
+                            <td>{{ complaint.category.name }}</td>
+
+                            <td>
+
+                                <span class="badge bg-{{ complaint.priority_badge }}">
+
+                                    {{ complaint.priority }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                {{ complaint.get_status_display }}
+
+                            </td>
+
+                            <td>
+
+                                {{ complaint.assigned_to|default:"Unassigned" }}
+
+                            </td>
+
+                            <td>
+
+                                <a href="{% url 'complaint_detail' complaint.id %}"
+                                   class="btn btn-sm btn-primary">
+
+                                    View
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="7"
+                                class="text-center">
+
+                                No complaints found.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

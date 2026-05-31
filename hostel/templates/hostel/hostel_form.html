@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if object %}
+        Edit Hostel
+    {% else %}
+        Create Hostel
+    {% endif %}
+{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'hostel_list' %}">Hostels</a></li>
+            <li class="breadcrumb-item active">
+                {% if object %}
+                    Edit Hostel
+                {% else %}
+                    Create Hostel
+                {% endif %}
+            </li>
+        </ol>
+    </nav>
+    <div class="mb-4">
+        <h2 class="fw-bold">
+            {% if object %}
+                Edit Hostel
+            {% else %}
+                Create Hostel
+            {% endif %}
+        </h2>
+        <p class="text-muted">Enter hostel information and configuration.</p>
+    </div>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Basic Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Hostel Name</label>
+                                {{ form.name }}
+                                {% if form.name.errors %}
+                                <div class="text-danger small">{{ form.name.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Hostel Code</label>
+                                {{ form.code }}
+                                {% if form.code.errors %}
+                                <div class="text-danger small">{{ form.code.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Hostel Type</label>
+                            {{ form.hostel_type }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            {{ form.description }}
+                        </div>
+                    </div>
+                </div>
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Address Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            {{ form.address }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Capacity</h5>
+                    </div>
+                    <div class="card-body">
+                        <label class="form-label">Total Capacity</label>
+                        {{ form.total_capacity }}
+                    </div>
+                </div>
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Hostel Image</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if object.image %}
+                        <img src="{{ object.image.url }}" class="img-fluid rounded mb-3"  id="previewImage">
+                        {% else %}
+                        <img src="" class="img-fluid rounded mb-3 d-none" id="previewImage">
+                        {% endif %}
+                        {{ form.image }}
+                    </div>
+                </div>
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Status</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check">
+                            {{ form.is_active }}
+                            <label class="form-check-label">Active Hostel</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-circle me-2"></i>
+                {% if object %}
+                    Update Hostel
+                {% else %}
+                    Create Hostel
+                {% endif %}
+            </button>
+            <a href="{% url 'hostel_list' %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+<script>
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+            const imageInput = document.querySelector('input[type="file"]');
+            const preview = document.getElementById("previewImage");
+            if(imageInput){
+                imageInput.addEventListener(
+                    "change",
+                    function(e){
+                        const file = e.target.files[0];
+                        if(file){
+                            preview.src = URL.createObjectURL(file);
+                            preview.classList.remove("d-none");
+                        }
+                    }
+                );
+            }
+        }
+    );
+</script>
+{% endblock %}

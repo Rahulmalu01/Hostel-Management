@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if object %}
+        Edit Bed
+    {% else %}
+        Create Bed
+    {% endif %}
+{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="mb-4">
+        <h2 class="fw-bold">
+            {% if object %}
+                Edit Bed
+            {% else %}
+                Create Bed
+            {% endif %}
+        </h2>
+        <p class="text-muted">Configure bed details and availability.</p>
+    </div>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white"><h5 class="mb-0">Bed Information</h5></div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <label class="form-label">Room</label>
+                            {{ form.room }}
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Bed Number</label>
+                            {{ form.bed_number }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white"><h5 class="mb-0">Status</h5></div>
+                    <div class="card-body">
+                        <div class="form-check form-switch mb-3">
+                            {{ form.is_occupied }}
+                            <label class="form-check-label">Occupied</label>
+                        </div>
+                        <div class="form-check form-switch">
+                            {{ form.is_active }}
+                            <label class="form-check-label">Active Bed</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-success">Save Bed</button>
+            <a href="{% url 'bed_list' %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

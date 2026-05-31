@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Delete Block{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'block_list' %}">Blocks</a></li>
+            <li class="breadcrumb-item active">Delete</li>
+        </ol>
+    </nav>
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-danger shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Delete Block
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-danger">
+                        <strong>Warning!</strong>This action cannot be undone.
+                    </div>
+                    <p class="mb-4">You are about to permanently delete:</p>
+                    <div class="card bg-light border-0 mb-4">
+                        <div class="card-body">
+                            <h4 class="fw-bold">{{ object.name }}</h4>
+                            <p class="mb-2"><strong>Hostel:</strong>{{ object.hostel.name }}</p>
+                            <p class="mb-2">
+                                <strong>Status:</strong>
+                                {% if object.is_active %}
+                                    Active
+                                {% else %}
+                                    Inactive
+                                {% endif %}
+                            </p>
+                            <p class="mb-0"><strong>Floors:</strong>{{ object.floors.count }}</p>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <h5>Deleting this block may remove:</h5>
+                        <ul>
+                            <li>Associated Floors</li>
+                            <li>Rooms under this Block</li>
+                            <li>Future Room Allocations</li>
+                            <li>Related Reports</li>
+                            <li>Historical References</li>
+                        </ul>
+                    </div>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash me-2"></i>Confirm Delete
+                            </button>
+                            <a href="{% url 'block_list' %}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="card border-warning shadow-sm mt-4">
+                <div class="card-body">
+                    <h5 class="text-warning">Recommended Alternative</h5>
+                    <p class="mb-0">Consider marking this block as <strong>Inactive</strong> instead of deleting it. This helps preserve historical room allocation and reporting data.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}
+New Allocation
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <h2 class="fw-bold mb-4">
+
+        Create Allocation
+
+    </h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="row">
+
+            <div class="col-lg-8">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-header bg-white">
+
+                        Allocation Information
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Student
+
+                            </label>
+
+                            {{ form.student }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Available Bed
+
+                            </label>
+
+                            {{ form.bed }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Remarks
+
+                            </label>
+
+                            {{ form.remarks }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-header bg-white">
+
+                        Notes
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <ul>
+
+                            <li>
+                                Only available beds appear.
+                            </li>
+
+                            <li>
+                                A student can have only one active allocation.
+                            </li>
+
+                            <li>
+                                Allocation updates occupancy automatically.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button
+            type="submit"
+            class="btn btn-primary mt-4">
+
+            Allocate Room
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}
+Delete Announcement
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card border-danger shadow-sm">
+
+                <div class="card-header bg-danger text-white">
+
+                    <h4 class="mb-0">
+
+                        Archive Announcement
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="alert alert-warning">
+
+                        This announcement will be marked as inactive
+                        and hidden from users.
+
+                    </div>
+
+                    <table class="table">
+
+                        <tr>
+
+                            <th width="200">
+
+                                Title
+
+                            </th>
+
+                            <td>
+
+                                {{ object.title }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>
+
+                                Audience
+
+                            </th>
+
+                            <td>
+
+                                {{ object.audience }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>
+
+                                Publish Date
+
+                            </th>
+
+                            <td>
+
+                                {{ object.publish_date }}
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="btn btn-danger">
+
+                            Confirm Archive
+
+                        </button>
+
+                        <a href="{% url 'announcement_detail' object.id %}"
+                           class="btn btn-secondary">
+
+                            Cancel
+
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

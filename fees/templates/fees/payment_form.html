@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}
+Record Payment
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <h2 class="fw-bold mb-4">
+
+        Record Payment
+
+    </h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="row">
+
+            <div class="col-lg-8">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-header bg-white">
+
+                        Payment Information
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Invoice
+
+                            </label>
+
+                            {{ form.invoice }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Amount
+
+                            </label>
+
+                            {{ form.amount }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Payment Method
+
+                            </label>
+
+                            {{ form.payment_method }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Transaction ID
+
+                            </label>
+
+                            {{ form.transaction_id }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Remarks
+
+                            </label>
+
+                            {{ form.remarks }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-header bg-white">
+
+                        Supported Methods
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <ul>
+
+                            <li>Cash</li>
+                            <li>UPI</li>
+                            <li>Card</li>
+                            <li>Bank Transfer</li>
+                            <li>Razorpay</li>
+                            <li>Stripe</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button type="submit"
+                class="btn btn-success mt-4">
+
+            Save Payment
+
+        </button>
+
+        <a href="{% url 'payment_list' %}"
+           class="btn btn-secondary mt-4">
+
+            Cancel
+
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

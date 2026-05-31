@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if object %}
+        Edit Floor
+    {% else %}
+        Create Floor
+    {% endif %}
+{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{% url 'home' %}">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="{% url 'floor_list' %}">Floors</a>
+            </li>
+            <li class="breadcrumb-item active">
+                {% if object %}
+                    Edit Floor
+                {% else %}
+                    Create Floor
+                {% endif %}
+            </li>
+        </ol>
+    </nav>
+    <div class="mb-4">
+        <h2 class="fw-bold">
+            {% if object %}
+                Edit Floor
+            {% else %}
+                Create Floor
+            {% endif %}
+        </h2>
+        <p class="text-muted">Manage floor information and settings.</p>
+    </div>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Floor Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <label class="form-label">Block</label>
+                            {{ form.block }}
+                            {% if form.block.errors %}
+                            <div class="text-danger small mt-1">{{ form.block.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Floor Number</label>
+                            {{ form.floor_number }}
+                            {% if form.floor_number.errors %}
+                            <div class="text-danger small mt-1">{{ form.floor_number.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Description</label>
+                            {{ form.description }}
+                            {% if form.description.errors %}
+                            <div class="text-danger small mt-1">{{ form.description.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Settings</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check form-switch">
+                            {{ form.is_active }}
+                            <label class="form-check-label">Active Floor</label>
+                        </div>
+                        <hr>
+                        <small class="text-muted">Inactive floors will not be available for room creation or allocation.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-info text-white">
+                <i class="bi bi-check-circle me-2"></i>
+                {% if object %}
+                    Update Floor
+                {% else %}
+                    Create Floor
+                {% endif %}
+            </button>
+            <a href="{% url 'floor_list' %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

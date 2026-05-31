@@ -1,0 +1,15 @@
+VISITOR_MANAGEMENT_ROLES = [
+
+    "ADMIN",
+    "WARDEN",
+    "SECURITY",
+
+]
+
+VISIT_REQUEST_ROLES = [
+
+    "ADMIN",
+    "WARDEN",
+    "STUDENT",
+
+]

@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}
+Visit Request
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <h2 class="fw-bold mb-4">
+
+        Submit Visit Request
+
+    </h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="row">
+
+            <div class="col-lg-8">
+
+                <div class="card shadow-sm border-0">
+
+                    <div class="card-header bg-white">
+
+                        Request Information
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Visitor
+
+                            </label>
+
+                            {{ form.visitor }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Purpose
+
+                            </label>
+
+                            {{ form.purpose }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Visit Date
+
+                            </label>
+
+                            {{ form.visit_date }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Expected Check In
+
+                            </label>
+
+                            {{ form.expected_check_in }}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Expected Check Out
+
+                            </label>
+
+                            {{ form.expected_check_out }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card shadow-sm border-0">
+
+                    <div class="card-header bg-white">
+
+                        Instructions
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <ul>
+
+                            <li>
+                                Submit requests in advance.
+                            </li>
+
+                            <li>
+                                Visitor must carry ID proof.
+                            </li>
+
+                            <li>
+                                Approval from warden is mandatory.
+                            </li>
+
+                            <li>
+                                Timing violations may result in rejection.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button
+            type="submit"
+            class="btn btn-success mt-4">
+
+            Submit Request
+
+        </button>
+
+        <a href="{% url 'visit_request_list' %}"
+           class="btn btn-secondary mt-4">
+
+            Cancel
+
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
